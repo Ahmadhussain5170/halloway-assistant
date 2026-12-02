@@ -1,0 +1,9 @@
+Halloway assistant on http://localhost:8000
+GET /
+GET /favicon.ico
+  embedded 1/1
+POST /ask
+  embedded 1/1
+POST /ask
+GET /
+GET /favicon.ico

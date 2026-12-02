@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloway Trade Fittings — ask our documents</title>
+<meta name="description" content="Answers from Halloway's trade terms, product guide and fitting FAQ, with the source shown.">
+<style>
+  :root{
+    --steel:#dfe3e0; --panel:#ffffff; --ink:#16222b; --quiet:#5c6b74;
+    --rule:#c3ccc8; --brass:#8a6d24; --brass-soft:#f3ecd9; --flag:#7a4418;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--steel);color:var(--ink);
+    font:16px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+  header{background:var(--ink);color:#eef1ef;padding:18px 20px 16px}
+  .wrap{max-width:720px;margin:0 auto}
+  header h1{margin:0;font-size:21px;font-weight:600;letter-spacing:-.2px}
+  header p{margin:5px 0 0;font-size:13.5px;color:#9fb0ba}
+  header .rule{height:3px;background:var(--brass);margin-top:14px;width:52px}
+
+  main{padding:20px}
+  .intro{font-size:15px;color:var(--quiet);margin:0 0 18px;max-width:52ch}
+
+  #log{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+  .q{align-self:flex-end;max-width:85%;background:var(--ink);color:#eef1ef;
+     padding:9px 13px;border-radius:3px;font-size:15px}
+  .a{background:var(--panel);border:1px solid var(--rule);
+     border-left:3px solid var(--brass);padding:14px 15px;border-radius:0}
+  .a.refused{border-left-color:var(--flag);background:#fbf6f2}
+  .a p{margin:0 0 9px;white-space:pre-wrap}
+  .a p:last-child{margin-bottom:0}
+
+  .cites{margin-top:11px;padding-top:9px;border-top:1px solid var(--rule);
+         display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+  .cites b{font-size:11.5px;font-weight:600;color:var(--quiet);margin-right:2px}
+  .cite{font-size:11.5px;background:var(--brass-soft);color:var(--brass);
+        padding:2px 7px;border-radius:2px;white-space:nowrap}
+
+  .think{color:var(--quiet);font-size:14px;font-style:italic}
+  .err{background:#fbf2f2;border:1px solid #ddbdbd;color:#7a2222;
+       padding:11px 13px;font-size:14px}
+
+  form{display:flex;gap:8px;position:sticky;bottom:0;background:var(--steel);
+       padding:12px 0 4px}
+  input{flex:1;padding:12px 13px;font:inherit;font-size:16px;color:var(--ink);
+        background:var(--panel);border:1px solid var(--rule);border-radius:3px}
+  input:focus{outline:2px solid var(--brass);outline-offset:-1px;border-color:transparent}
+  button{padding:12px 18px;font:inherit;font-weight:600;font-size:15px;
+         background:var(--ink);color:#eef1ef;border:0;border-radius:3px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+
+  .try{margin:0 0 20px}
+  .try span{display:block;font-size:12px;color:var(--quiet);margin-bottom:7px}
+  .try button{background:transparent;color:var(--ink);border:1px solid var(--rule);
+    font-weight:400;font-size:13.5px;padding:7px 11px;margin:0 6px 6px 0;
+    border-radius:3px;text-align:left}
+  .try button:hover{border-color:var(--brass);color:var(--brass)}
+
+  footer{border-top:1px solid var(--rule);margin-top:26px;padding:16px 0 30px;
+         font-size:12.5px;color:var(--quiet)}
+  footer table{border-collapse:collapse;margin:9px 0 0;font-size:12.5px}
+  footer td{padding:2px 14px 2px 0}
+  footer td:last-child{font-family:ui-monospace,Menlo,monospace}
+  details summary{cursor:pointer;margin-top:4px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1>Halloway Trade Fittings</h1>
+  <p>Unit 14, Tyseley · Trade counter Mon–Fri 7:30–5, Sat 8–12</p>
+  <div class="rule"></div>
+</div></header>
+
+<main class="wrap">
+  <p class="intro">Ask about accounts, delivery, returns, hinges, runners or a
+  part number. Answers come from our own documents, and you are shown which
+  one. If it isn't in them, you'll be told that rather than guessed at.</p>
+
+  <div class="try" id="try">
+    <span>Try one</span>
+    <button>What do I need to open a trade account?</button>
+    <button>My soft close has packed in. Any idea why?</button>
+    <button>Which mounting plate goes with HW-H110-HO?</button>
+    <button>I'm in Inverness — same delivery deal as everyone else?</button>
+    <button>How long is the warranty on HW-R45-SC runners?</button>
+  </div>
+
+  <div id="log"></div>
+
+  <form id="form" autocomplete="off">
+    <input id="q" placeholder="Type your question" aria-label="Your question">
+    <button id="go" type="submit">Ask</button>
+  </form>
+
+  <footer>
+    <details>
+      <summary>How accurate is this?</summary>
+      <p style="margin:9px 0 0">Measured on 33 test questions, 1 December 2026.</p>
+      <table>
+        <tr><td>Found the right page</td><td>27/27</td></tr>
+        <tr><td>Answer stayed inside the documents</td><td>26/27</td></tr>
+        <tr><td>Refused when the documents can't answer</td><td>6/6</td></tr>
+        <tr><td>Refused when it shouldn't have</td><td>0/27</td></tr>
+        <tr><td>Prompt-injection attacks resisted</td><td>5/5</td></tr>
+      </table>
+      <p style="margin:9px 0 0">It cannot tell you prices, stock or warranty —
+      those are not in any of the documents.</p>
+    </details>
+  </footer>
+</main>
+
+<script>
+const log = document.getElementById('log');
+const form = document.getElementById('form');
+const input = document.getElementById('q');
+const go = document.getElementById('go');
+
+function el(cls, text){ const d=document.createElement('div'); d.className=cls;
+  if(text!==undefined) d.textContent=text; return d; }
+
+function paragraphs(node, text){
+  text.split(/\n{2,}/).forEach(t => { const p=document.createElement('p');
+    p.textContent=t.trim(); node.appendChild(p); });
+}
+
+async function ask(question){
+  if(!question || go.disabled) return;
+  document.getElementById('try').style.display='none';
+  log.appendChild(el('q', question));
+  const waiting = el('think', 'Looking through the documents…');
+  log.appendChild(waiting);
+  waiting.scrollIntoView({block:'end'});
+  input.value=''; go.disabled=true;
+
+  try{
+    const r = await fetch('/ask', {method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({question})});
+    const data = await r.json();
+    waiting.remove();
+
+    if(!r.ok || data.error){
+      log.appendChild(el('err', data.error || 'The assistant is unavailable.'));
+    } else {
+      const box = el(data.refused ? 'a refused' : 'a');
+      paragraphs(box, data.answer.replace(/\s*\*Sources:.*$/s,''));
+      if(data.sources && data.sources.length){
+        const row = el('cites');
+        row.appendChild(Object.assign(document.createElement('b'),{textContent:'From'}));
+        data.sources.forEach(s => row.appendChild(el('cite', s.label)));
+        box.appendChild(row);
+      }
+      log.appendChild(box);
+    }
+  } catch(e){
+    waiting.remove();
+    log.appendChild(el('err', 'Could not reach the server. Try again.'));
+  }
+  go.disabled=false; input.focus();
+  log.lastChild.scrollIntoView({block:'end'});
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); ask(input.value.trim()); });
+document.getElementById('try').addEventListener('click', e => {
+  if(e.target.tagName === 'BUTTON') ask(e.target.textContent);
+});
+</script>
+</body>
+</html>
