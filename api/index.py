@@ -20,15 +20,7 @@ from http.server import BaseHTTPRequestHandler
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)          # rag.py sits beside this file
 
-# Vercel swallows an import failure as a bare 500, which tells you nothing.
-# Catch it and report it through /?health instead: a failure that can say
-# what it was beats a failure you have to guess at.
-IMPORT_ERROR = None
-try:
-    import rag                    # noqa: E402
-except Exception as e:            # noqa: BLE001
-    rag = None
-    IMPORT_ERROR = f"{type(e).__name__}: {e}"
+import rag                        # noqa: E402
 
 REFUSAL = ("I don't have that in Halloway's documents. The trade counter "
            "can help — Mon-Fri 7:30am to 5pm, Sat 8am to noon.")
@@ -59,8 +51,6 @@ def pretty(source, heading):
 
 def reply(question):
     """One question in, the /ask payload out."""
-    if rag is None:
-        return 500, {"error": f"rag could not be imported - {IMPORT_ERROR}"}
     if not os.environ.get("GEMINI_API_KEY"):
         return 503, {"error": "GEMINI_API_KEY is not set."}
     try:
@@ -104,22 +94,12 @@ class handler(BaseHTTPRequestHandler):
     # POST is a question. Health is a query string, which survives a rewrite.
     def do_GET(self):
         if "health" in self.path:
-            try:
-                files = sorted(os.listdir(HERE))
-            except Exception as e:                # noqa: BLE001
-                files = [f"could not list: {e}"]
-            body = {
-                "ok": IMPORT_ERROR is None,
-                "import_error": IMPORT_ERROR,
-                "index_present": os.path.exists(INDEX),
-                "page_present": os.path.exists(PAGE),
+            self._json(200, {
+                "ok": True,
+                "chat": f"{rag.CHAT_PROVIDER}/{rag.chat_model_name()}",
+                "index": os.path.exists(INDEX),
                 "where": HERE,
-                "files": files,
-                "python": sys.version.split()[0],
-            }
-            if rag is not None:
-                body["chat"] = f"{rag.CHAT_PROVIDER}/{rag.chat_model_name()}"
-            self._json(200, body)
+            })
             return
         with open(PAGE, "rb") as f:
             self._send(200, f.read(), "text/html; charset=utf-8")
