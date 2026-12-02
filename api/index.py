@@ -88,24 +88,23 @@ class handler(BaseHTTPRequestHandler):
         self._send(code, json.dumps(payload).encode("utf-8"),
                    "application/json")
 
+    # Vercel rewrites every path to this function and, since a recent
+    # change, hands it the rewritten path rather than the one the browser
+    # asked for. So route on the method, not the path: GET is the page,
+    # POST is a question. Health is a query string, which survives a rewrite.
     def do_GET(self):
-        path = self.path.split("?")[0].rstrip("/") or "/"
-        if path in ("/", "/api/index"):
-            with open(PAGE, "rb") as f:
-                self._send(200, f.read(), "text/html; charset=utf-8")
-        elif path == "/health":
+        if "health" in self.path:
             self._json(200, {
                 "ok": True,
                 "chat": f"{rag.CHAT_PROVIDER}/{rag.chat_model_name()}",
                 "index": os.path.exists(INDEX),
+                "where": HERE,
             })
-        else:
-            self._json(404, {"error": "not found"})
+            return
+        with open(PAGE, "rb") as f:
+            self._send(200, f.read(), "text/html; charset=utf-8")
 
     def do_POST(self):
-        path = self.path.split("?")[0].rstrip("/")
-        if path not in ("/ask", "/api/index"):
-            return self._json(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
             question = json.loads(self.rfile.read(n))["question"].strip()
